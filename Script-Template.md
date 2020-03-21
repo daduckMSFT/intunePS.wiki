@@ -19,14 +19,7 @@ function CheckIfAdmin {
         $global:isAdmin = "true" }
 }
 
-<# CheckModuleInstalled is a function that verifies if the  
-    1. Checks if the Intune Graph module is installed. If it is, things continue as expected.
-    2. If it is not installed, it tells the user that it isn't and prompts them to install it. 
-            The input should be yes, or no, or y/n. It is not case sensitive. 
-    3a. If they did not enter a "yes" input, then it tells them that they must have it installed to continue and exits the script. 
-    3b. If they enter yes, then it will call the later "CheckIfAdmin" function. This function sets a variable - $global:isAdmin to TRUE if it is running as a local admin. 
-            If this value is true, it simply  
-    #>
+<# CheckModuleInstalled is a function that verifies if the  Graph Module is installed, and allows the user to install it #>
 function CheckModuleInstalled {
     if (Get-Module -ListAvailable -Name Microsoft.Graph.Intune) {
         Write-Host "Intune PowerShell SDK Module found, proceeding with script...`n"
@@ -53,6 +46,7 @@ function CheckModuleInstalled {
     }
 }
 
+<# ConnectToGraph is a function that connects to Graph, and also defines two variables with the tenantId and UPN of the user you connect with #>
 function ConnectToGraph {
     try {
         Write-Host "Connecting to Microsoft Graph... please login using the appropriate account."  -ForegroundColor White -BackgroundColor Black
@@ -70,6 +64,7 @@ function ConnectToGraph {
         SpacingBars
 }
 
+<# SpacingBars can be used throughout to add some nice formatting to your output#>
 function SpacingBars {
     Write-Host "`n========================================================================================"
     Write-Host "========================================================================================`n"
@@ -77,13 +72,10 @@ function SpacingBars {
 
 Clear-Host
 
-<# Check if the Intune Module is installed, and if not, prompt to install it
-    If the module is NOT installed, we check if the user is an admin. If they are we prompt them to install it. 
-    If not, we exit the script when the CheckIfAdmin function finds this.  #>
+<# Verify Intune cmdlets are installed #>
     CheckModuleInstalled
 
-<# Connect to the Microsoft Graph service 
-    This calls the ConnectToGraph function #>
+<# If successful, it will then connect to the Microsoft Graph service #>
     ConnectToGraph
 ```
 

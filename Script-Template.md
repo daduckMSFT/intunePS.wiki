@@ -8,8 +8,18 @@ Every script that I write based off of the material here will always have the be
 There are (4) functions used. [Click here to skip ahead to those...](#function-breakdown)
 
 ```powershell
+<# Script basis here (first 4 functions + calling the CheckIfModuleInstalled and ConnectToGraph functions 
+You can find the template and explanation for this here: https://github.com/daduckMSFT/intunePS/wiki/Script-Template #>
 
-<# CheckModuleInstalled is a function that does a few things: 
+# Basic function that checks if the user is in the administrator group. Warns and stops if the user is not. Sets the global "isAdmin" variable to "true" if admin. 
+function CheckIfAdmin {
+    if (-NOT ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
+        Write-Warning "You are not running this as local administrator. Run it again in an elevated prompt." ; break }
+    else {
+        $global:isAdmin = "true" }
+}
+
+<# CheckModuleInstalled is a function that verifies if the  
     1. Checks if the Intune Graph module is installed. If it is, things continue as expected.
     2. If it is not installed, it tells the user that it isn't and prompts them to install it. 
             The input should be yes, or no, or y/n. It is not case sensitive. 
@@ -43,14 +53,6 @@ function CheckModuleInstalled {
     }
 }
 
-# Basic function that checks if the user is in the administrator group. Warns and stops if the user is not. Sets the global "isAdmin" variable to "true" if admin. 
-function CheckIfAdmin {
-    if (-NOT ([Security.Principal.WindowsPrincipal] [Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole] "Administrator")) {
-        Write-Warning "You are not running this as local administrator. Run it again in an elevated prompt." ; break }
-    else {
-        $global:isAdmin = "true" }
-}
-
 function ConnectToGraph {
     try {
         Write-Host "Connecting to Microsoft Graph... please login using the appropriate account."  -ForegroundColor White -BackgroundColor Black
@@ -69,8 +71,8 @@ function ConnectToGraph {
 }
 
 function SpacingBars {
-    Write-Host "`n========================================================================================" -ForegroundColor White
-    Write-Host "========================================================================================`n" -ForegroundColor White
+    Write-Host "`n========================================================================================"
+    Write-Host "========================================================================================`n"
 }
 
 Clear-Host
@@ -81,7 +83,7 @@ Clear-Host
     CheckModuleInstalled
 
 <# Connect to the Microsoft Graph service 
-    This calls the ConnectToGraph function at the start #>
+    This calls the ConnectToGraph function #>
     ConnectToGraph
 ```
 

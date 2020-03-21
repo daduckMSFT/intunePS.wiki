@@ -5,7 +5,7 @@ Every script that I write based off of the material here will always have the be
 * It ensures they can install the needed cmdlets (we **also **check if they're installed) 
 * We connect to MS Graph.
 
-There are (4) functions used. [Click here to skip ahead to those...](#function-breakdown)
+There are (4) functions used. [Click here to skip ahead to those...](#functions-overview)
 
 ```powershell
 <# Script basis here (first 4 functions + calling the CheckIfModuleInstalled and ConnectToGraph functions 

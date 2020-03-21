@@ -145,11 +145,13 @@ If they answer yes, we call the `CheckIfAdmin` function to set the global variab
                 CheckIfAdmin }
 ```
 
-This one is simply if the value is NOT true (aka, null, etc) then it calls the `CheckIfAdmin` function - which then ends the script and tells them to elevate. 
-![](/images/wiki/script-templates/yes-install-module-noadmin.png)
+This one is simply if the value is NOT true (aka, null, etc) then it calls the `CheckIfAdmin` function - which then ends the script and tells them to elevate.
+ 
+![](https://raw.githubusercontent.com/daduckMSFT/intunePS/master/images/wiki/script-templates/yes-install-module-noadmin.png)
 
 Lastly, the final `else` is a prompt that comes up if they enter anything other than "yes" (aka, no) when asked if they want to install it. It then ends the script. 
-![](/images/wiki/script-templates/no-install-module.png)
+
+![](https://raw.githubusercontent.com/daduckMSFT/intunePS/master/images/wiki/script-templates/no-install-module.png)
 
 ```powershell
 function CheckModuleInstalled {
@@ -186,7 +188,8 @@ Ideally, if someone was running it for the first time, it would look like this:
 4. It installs the module and begins to connect. 
 
 This flow is seen here: 
-![](/images/wiki/script-templates/install-modules-success-connecting.png)
+
+![](https://raw.githubusercontent.com/daduckMSFT/intunePS/master/images/wiki/script-templates/install-modules-success-connecting.png)
 
 ### ConnectToGraph
 
@@ -200,7 +203,7 @@ This function is a bit more simple, but I tried to make it fairly redundant.
 4. If it **succeeds**, it will initiate global variables. These are used to define (and show) the user who they have connected as (in the form of their UPN) and also provide the TenantId.
 5. It will then clear the screen, and display something like this (calling the final function, `SpacingBars`)
 
-![](/images/wiki/script-templates/ConnectMsGraph-Success-Output.png)
+![](https://raw.githubusercontent.com/daduckMSFT/intunePS/master/images/wiki/script-templates/ConnectMsGraph-Success-Output.png)
 
 ```powershell
 function ConnectToGraph {
@@ -234,4 +237,4 @@ function SpacingBars {
 }
 ```
 
-![](/images/wiki/script-templates/completed-spacingbars-shown.png)
+![](https://raw.githubusercontent.com/daduckMSFT/intunePS/master/images/wiki/script-templates/completed-spacingbars-shown.png)

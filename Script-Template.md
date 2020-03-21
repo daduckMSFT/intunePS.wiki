@@ -79,7 +79,7 @@ Clear-Host
     ConnectToGraph
 ```
 
-## Function breakdown
+## Functions Overview
 
 There are (4) functions that I have here. 
 1. [CheckIfAdmin](#checkifadmin) -- This checks if the user is a local admin. CheckModuleInstalled depends on this. 
